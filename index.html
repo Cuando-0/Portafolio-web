@@ -3,84 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio de Fotografía | Sebastian Rojas </title>
+    <title>Portafolio de Fotografía | Sebastian Rojas</title>
+    
+    <!-- Frameworks y Fuentes Externas -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #258e927e; 
-            color: #000000; 
-        }
-
-        /* Ajuste para fondo difuminado sin desenfocar el texto */
-        .hero-bg {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            background-image: linear-gradient(rgba(143, 209, 235, 0.4), rgba(0, 0, 0, 0.5)), url('imagenes/Fondo pagina.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            filter: blur(8px); /* Intensidad del difuminado */
-            transform: scale(1.05); /* Evita bordes blancos por el blur */
-            z-index: 0;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10; /* Mantiene el texto nítido por encima del fondo */
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #E07A5F; 
-            transition: width 0.3s;
-        }
-        .nav-link:hover::after, .nav-link.active::after {
-            width: 100%;
-        }
-        .filter-btn {
-            transition: all 0.3s ease;
-        }
-        .filter-btn.active {
-            background-color: #3D405B;
-            color: #ffffff;
-        }
-        .gallery-item {
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-        .gallery-item:hover {
-            transform: scale(1.05);
-        }
-        #lightbox.hidden {
-            display: none;
-        }
-    </style>
+    
+    <!-- Archivo de Estilos Personalizado -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="antialiased">
 
-    <!-- Header / Navigation -->
+    <!-- Header / Navegación -->
     <header id="main-header" class="bg-white/80 backdrop-blur-md shadow-sm fixed top-0 left-0 right-0 z-50">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#home" class="text-2xl font-bold text-[#3D405B]">Cuando</a>
@@ -99,7 +35,7 @@
     </header>
 
     <main>
-        <!-- Section 1: Hero / Portada con fondo difuminado -->
+        <!-- Sección 1: Hero / Portada con fondo difuminado -->
         <section id="home" class="hero-bg h-screen flex items-center justify-center text-white">
             <div class="hero-content text-center">
                 <h1 class="text-5xl md:text-8xl font-bold tracking-tight">Cuando</h1>
@@ -107,7 +43,7 @@
             </div>
         </section>
 
-        <!-- Section 2: Gallery -->
+        <!-- Sección 2: Galería -->
         <section id="gallery" class="py-20 md:py-28 bg-white">
             <div class="container mx-auto px-6">
                 <h2 class="text-4xl font-bold text-center mb-4">Mi Trabajo</h2>
@@ -116,7 +52,7 @@
                     Bueno, en realidad son solo excusas para pasar horas frente a la pantalla ignorando mis responsabilidades. 
                 </p>
 
-                <!-- Filter Buttons -->
+                <!-- Filtros -->
                 <div id="filter-container" class="flex justify-center flex-wrap gap-2 md:gap-4 mb-12">
                     <button class="filter-btn active px-6 py-2 rounded-full border-2 border-[#3D405B]" data-filter="all">Todo</button>
                     <button class="filter-btn px-6 py-2 rounded-full border-2 border-[#3D405B]" data-filter="retratos">Retratos</button>
@@ -125,7 +61,7 @@
                     <button class="filter-btn px-6 py-2 rounded-full border-2 border-[#3D405B]" data-filter="arquitectura">Arquitectura</button>
                 </div>
 
-                <!-- Fotos -->
+                <!-- Grilla de Fotos -->
                 <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     <div class="gallery-item" data-category="retratos">
                         <img src="imagenes/retrato 1.JPG" alt="Foto de Retrato 1" class="cursor-pointer w-full h-full object-cover rounded-lg shadow-md">
@@ -155,7 +91,7 @@
             </div>
         </section>
 
-        <!-- Section 3: About Me -->
+        <!-- Sección 3: Sobre mí -->
         <section id="about" class="py-20 md:py-28">
             <div class="container mx-auto px-6">
                  <h2 class="text-4xl font-bold text-center mb-12">Sobre mí</h2>
@@ -165,14 +101,14 @@
                     </div>
                     <div class="md:w-2/3 text-lg">
                         <p class="mb-4">
-                           ¡Hola! Soy Cuando, un fotógrafo que finge buscar "la belleza en lo cotidiano" cuando en realidad solo estoy obsesionado con encuadrar cosas hasta que parezcan artísticas. 
-                           Desde que tomé mi primera cámara, supe que contar historias a través de imágenes era la forma perfecta de evitar hablar con la gente.
+                            ¡Hola! Soy Cuando, un fotógrafo que finge buscar "la belleza en lo cotidiano" cuando en realidad solo estoy obsesionado con encuadrar cosas hasta que parezcan artísticas. 
+                            Desde que tomé mi primera cámara, supe que contar historias a través de imágenes era la forma perfecta de evitar hablar con la gente.
                         </p>
                         <p class="mb-6"></p>
                         Mi estilo se basa en la luz natural, composiciones limpias y capturar emociones auténticas o lo más auténticas que se puedan lograr 
                         después de decir “miren hacia allá y finjan que se ríen”.
                         
-                        <!-- Testimonials -->
+                        <!-- Testimonios -->
                          <h3 class="text-2xl font-bold mb-4 mt-6">Lo que dicen mis clientes</h3>
                          <div class="space-y-4">
                             <blockquote class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-[#E07A5F]">
@@ -189,7 +125,7 @@
             </div>
         </section>
 
-        <!-- Section 4: Contact -->
+        <!-- Sección 4: Contacto -->
         <section id="contact" class="py-20 md:py-28 bg-[#3D405B] text-white">
             <div class="container mx-auto px-6 text-center">
                 <h2 class="text-4xl font-bold mb-4">Hablemos</h2>
@@ -200,7 +136,7 @@
                     sebasrr0421@outlook.com
                 </a>
                 
-                <!-- Redes sociales con enlaces externos configurados -->
+                <!-- Redes Sociales -->
                 <div class="flex justify-center gap-6 mt-10 text-3xl">
                     <a href="https://www.instagram.com/cuando_0/" target="_blank" rel="noopener noreferrer" class="hover:text-[#E07A5F] transition-colors" title="Instagram">IG Personal</a>
                     <a href="https://www.instagram.com/sanirox_0/" target="_blank" rel="noopener noreferrer" class="hover:text-[#E07A5F] transition-colors" title="Instagram">IG Fotografía</a>
@@ -217,27 +153,30 @@
         </div>
     </footer>
 
-    <!-- Lightbox Modal -->
+    <!-- Modal Lightbox -->
     <div id="lightbox" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex justify-center items-center p-4">
         <button id="lightbox-close" class="absolute top-4 right-6 text-white text-5xl font-bold">&times;</button>
         <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-full rounded-lg">
     </div>
 
+    <!-- Scripts de Interacción -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Mobile Menu
+            // Menú Móvil
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
+            
             mobileMenuButton.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
+            
             mobileMenu.addEventListener('click', (e) => {
-                if(e.target.tagName === 'A'){
+                if (e.target.tagName === 'A') {
                     mobileMenu.classList.add('hidden');
                 }
             });
 
-            // Gallery Filtering
+            // Filtro de Galería
             const filterContainer = document.getElementById('filter-container');
             const galleryItems = document.querySelectorAll('.gallery-item');
             
@@ -246,11 +185,9 @@
 
                 const filter = e.target.dataset.filter;
 
-                // Update active button
                 filterContainer.querySelector('.active').classList.remove('active');
                 e.target.classList.add('active');
 
-                // Filter images
                 galleryItems.forEach(item => {
                     const category = item.dataset.category;
                     if (filter === 'all' || filter === category) {
@@ -277,7 +214,7 @@
             const closeLightbox = () => {
                 lightbox.classList.add('hidden');
                 lightboxImg.src = "";
-            }
+            };
 
             lightboxClose.addEventListener('click', closeLightbox);
             lightbox.addEventListener('click', (e) => {
